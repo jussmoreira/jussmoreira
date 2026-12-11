@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-fast.vercel.app/api?username=jussmoreira&show_icons=true&include_all_commits=true&hide_border=true&border_radius=2&bg_color=11100d&title_color=8097ff&text_color=e9e5dd&icon_color=8097ff&ring_color=8097ff"><img src="https://github-readme-stats-fast.vercel.app/api?username=jussmoreira&show_icons=true&include_all_commits=true&hide_border=true&border_radius=2&bg_color=eeeae3&title_color=284bd7&text_color=14130f&icon_color=284bd7&ring_color=284bd7" alt="GitHub stats" width="400"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jussmoreira/jussmoreira/main/assets/readme/stats-dark.svg"><img src="https://raw.githubusercontent.com/jussmoreira/jussmoreira/main/assets/readme/stats-light.svg" alt="GitHub stats (public and private)" width="400"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=jussmoreira&hide_border=true&border_radius=2&background=11100d&stroke=aba69c&ring=8097ff&fire=8097ff&currStreakNum=e9e5dd&sideNums=e9e5dd&currStreakLabel=8097ff&sideLabels=aba69c&dates=aba69c"><img src="https://streak-stats.demolab.com/?user=jussmoreira&hide_border=true&border_radius=2&background=eeeae3&stroke=5a564e&ring=284bd7&fire=284bd7&currStreakNum=14130f&sideNums=14130f&currStreakLabel=284bd7&sideLabels=5a564e&dates=5a564e" alt="GitHub contribution streak" width="400"></picture>
 </p>
 
