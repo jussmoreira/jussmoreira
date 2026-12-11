@@ -303,8 +303,7 @@ ${BUTTONS.map((b) => `  <a href="${b.href}">${picture(`pill-${b.key}`, b.alt)}</
 </p>
 
 <p align="center">
-  ${picture("stats", "GitHub stats (public and private)", ' width="400"')}
-  <picture><source media="(prefers-color-scheme: dark)" srcset="${streak(THEMES.dark)}"><img src="${streak(THEMES.light)}" alt="GitHub contribution streak" width="400"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="${streak(THEMES.dark)}"><img src="${streak(THEMES.light)}" alt="GitHub contribution streak" width="560"></picture>
 </p>
 
 <p align="center">
