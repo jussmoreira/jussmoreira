@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 195" width="495" height="195" role="img" aria-label="Justin Moreira GitHub Stats">
+  <style>
+    .title { font: 700 16px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sub { font: 400 11px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .label { font: 400 12.5px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .value { font: 700 13px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+  <rect width="495" height="195" rx="2" fill="#eeeae3"/>
+  <text x="28" y="38" class="title" fill="#284bd7">Justin Moreira's GitHub Stats</text>
+  <text x="465" y="38" text-anchor="end" class="sub" fill="#5a564e">public + private</text>
+  <line x1="28" y1="50" x2="467" y2="50" stroke="#5a564e" stroke-opacity="0.25" stroke-width="1"/>
+  <circle cx="32" cy="72" r="3" fill="#284bd7"/>
+  <text x="46" y="76" class="label" fill="#5a564e">Total Commits (incl. private)</text>
+  <text x="465" y="76" text-anchor="end" class="value" fill="#14130f">2,941</text>
+  <circle cx="32" cy="97" r="3" fill="#284bd7"/>
+  <text x="46" y="101" class="label" fill="#5a564e">Total Pull Requests</text>
+  <text x="465" y="101" text-anchor="end" class="value" fill="#14130f">10</text>
+  <circle cx="32" cy="122" r="3" fill="#284bd7"/>
+  <text x="46" y="126" class="label" fill="#5a564e">Total Issues</text>
+  <text x="465" y="126" text-anchor="end" class="value" fill="#14130f">0</text>
+  <circle cx="32" cy="147" r="3" fill="#284bd7"/>
+  <text x="46" y="151" class="label" fill="#5a564e">Repositories Owned</text>
+  <text x="465" y="151" text-anchor="end" class="value" fill="#14130f">24</text>
+  <circle cx="32" cy="172" r="3" fill="#284bd7"/>
+  <text x="46" y="176" class="label" fill="#5a564e">Total Stars Earned</text>
+  <text x="465" y="176" text-anchor="end" class="value" fill="#14130f">3</text>
+</svg>
