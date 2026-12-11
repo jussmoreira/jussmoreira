@@ -6,11 +6,19 @@ import { ProjectDialog } from "@/components/molecules/ProjectDialog";
 import { refCode } from "@/lib/format";
 import { asList, useContent } from "@/hooks/useContent";
 
+const PROJECT_AREAS = {
+  safezone: ["web", "mobile", "backend"],
+  "robotica-steam": ["web"],
+  "la-vueltica": ["mobile", "backend"],
+  "event-booking": ["mobile", "backend"],
+  "vet-system": ["web", "backend"],
+};
+
 function LiveDot() {
   return <span aria-hidden className="inline-block h-2 w-2 bg-signal" />;
 }
 
-function ProjectCard({ project, index, featured, labels, onOpen }) {
+function ProjectCard({ project, index, featured, revealClass, labels, onOpen }) {
   const allTech = asList(project.tech);
   const techList = allTech.slice(0, featured ? 8 : 4);
   const extraTech = allTech.length - techList.length;
@@ -20,7 +28,7 @@ function ProjectCard({ project, index, featured, labels, onOpen }) {
 
   return (
     <article
-      className={`reveal card-warm group relative overflow-hidden rounded has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-ring ${
+      className={`${revealClass} card-warm group relative overflow-hidden rounded has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-ring ${
         featured || mobile ? "md:col-span-2 lg:grid lg:grid-cols-12" : "flex flex-col"
       } w-[86%] flex-none snap-center md:w-auto`}
     >
@@ -118,10 +126,19 @@ export default function Projects() {
   const projects = useContent("projects");
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
+  const [filter, setFilter] = useState("all");
+  const [hasFiltered, setHasFiltered] = useState(false);
 
   if (!projects) return null;
 
   const projectItems = asList(projects.items);
+  const filters = projects.filters ? Object.entries(projects.filters) : [];
+  const visibleItems =
+    filter === "all" ? projectItems : projectItems.filter((p) => (PROJECT_AREAS[p.id] || []).includes(filter));
+  const selectFilter = (key) => {
+    setHasFiltered(true);
+    setFilter(key);
+  };
   const labels = {
     live: projects.liveLabel,
     visit: projects.viewSite,
@@ -140,7 +157,27 @@ export default function Projects() {
           label={projects.eyebrow}
           aside={projectItems.length > 0 ? `${refCode(0)} — ${refCode(projectItems.length - 1)}` : undefined}
         />
-        <h2 className="reveal mb-12 max-w-3xl text-[clamp(2.4rem,5vw,4rem)] text-foreground">{projects.title}</h2>
+        <h2 className="reveal mb-8 max-w-3xl text-[clamp(2.4rem,5vw,4rem)] text-foreground">{projects.title}</h2>
+
+        {filters.length > 0 && (
+          <div className="reveal mb-8 flex flex-wrap gap-2" role="group" aria-label={projects.eyebrow}>
+            {filters.map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={filter === key}
+                onClick={() => selectFilter(key)}
+                className={`rounded border px-3 py-1 font-mono text-xs transition-colors ${
+                  filter === key
+                    ? "border-foreground bg-foreground text-background"
+                    : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* En móvil las tarjetas van en una fila con snap (se ve un borde de la
             siguiente); desde md vuelven a la rejilla. */}
@@ -150,16 +187,20 @@ export default function Projects() {
           tabIndex={0}
           className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0"
         >
-          {projectItems.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              featured={index === 0}
-              labels={labels}
-              onOpen={() => openProject(index)}
-            />
-          ))}
+          {visibleItems.map((project, visibleIndex) => {
+            const originalIndex = projectItems.indexOf(project);
+            return (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={originalIndex}
+                featured={filter === "all" && visibleIndex === 0}
+                revealClass={hasFiltered ? "" : "reveal"}
+                labels={labels}
+                onOpen={() => openProject(originalIndex)}
+              />
+            );
+          })}
         </div>
       </div>
 

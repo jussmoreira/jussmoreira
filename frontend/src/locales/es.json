@@ -92,14 +92,17 @@
       "terminal": {
         "label": "Terminal del portafolio",
         "placeholder": "escribe ayuda",
-        "help": "comandos: sobre, proyectos, experiencia, habilidades, educacion, contacto, cv, github, linkedin, orcid, credly, correo, tema, limpiar · Tab completa, ↑ repite",
+        "help": "comandos: whoami, stack <tech>, sobre, proyectos, experiencia, habilidades, educacion, contacto, cv, github, linkedin, orcid, credly, correo, tema, limpiar · Tab completa, ↑ repite",
         "notFound": "comando no encontrado: {{cmd}}. Prueba con ayuda.",
+        "noMatches": "sin proyectos para {{tech}}",
         "opening": "abriendo {{section}}...",
         "theme": "tema cambiado",
         "downloading": "descargando cv...",
         "copied": "correo copiado",
         "copyFail": "no pude copiarlo; está en la sección contacto",
         "names": [
+          "whoami",
+          "stack",
           "sobre",
           "proyectos",
           "experiencia",
@@ -548,7 +551,13 @@
     "details": "Ver detalles",
     "partsLabel": "Partes del proyecto",
     "prevImage": "Imagen anterior",
-    "nextImage": "Imagen siguiente"
+    "nextImage": "Imagen siguiente",
+    "filters": {
+      "all": "Todos",
+      "web": "Web",
+      "mobile": "Móvil",
+      "backend": "Backend"
+    }
   },
   "education": {
     "eyebrow": "Educación",

@@ -75,6 +75,8 @@ export function CodePanel({ className = "" }) {
   const { t, i18n } = useTranslation();
   const { toggleTheme } = useTheme();
   const code = useContent("hero.code");
+  const profile = useContent("profile");
+  const projectItems = useList("projects.items");
   const terminal = code?.terminal || {};
   const navItems = useList("nav.items");
 
@@ -162,6 +164,21 @@ export function CodePanel({ className = "" }) {
     const entry = { kind: "cmd", text: raw };
     if (["ayuda", "help", "?", "comandos", "commands"].includes(cmd)) {
       push(entry, { kind: "out", text: terminal.help });
+      return;
+    }
+    if (cmd === "whoami" && profile) {
+      push(entry, { kind: "out", text: `${profile.shortName} · ${profile.title} · ${profile.location}` });
+      return;
+    }
+    if (cmd.startsWith("stack ")) {
+      const query = cmd.slice(6).trim();
+      const hits = projectItems
+        .filter((p) => asList(p.tech).some((tech) => tech.toLowerCase().includes(query)))
+        .map((p) => p.title);
+      push(entry, {
+        kind: hits.length ? "out" : "err",
+        text: hits.length ? hits.join(" · ") : t("hero.code.terminal.noMatches", { tech: query }),
+      });
       return;
     }
     if (["tema", "theme", "modo", "mode"].includes(cmd)) {

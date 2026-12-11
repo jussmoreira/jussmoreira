@@ -53,7 +53,16 @@ const named = [
   ...(en.skills.groups || []).flatMap((group) => group.items),
   ...(en.projects.items || []).flatMap((project) => project.tech || []),
 ];
-const icons = [...new Set(named.map((name) => ICONS[name]).filter(Boolean))];
+const active = new Set(named.map((name) => ICONS[name]).filter(Boolean));
+const GROUPS = [
+  ["Languages", ["java", "php", "cs", "python", "cpp", "c", "js", "ts", "kotlin"]],
+  ["Frameworks & UI", ["spring", "laravel", "dotnet", "fastapi", "react", "html", "css", "androidstudio"]],
+  ["Data & Messaging", ["postgres", "mysql", "redis", "kafka"]],
+  ["DevOps & Lab", ["docker", "git", "github", "githubactions", "arduino"]],
+]
+  .map(([label, list]) => [label, list.filter((id) => active.has(id))])
+  .filter(([, list]) => list.length > 0);
+const iconCount = GROUPS.reduce((sum, [, list]) => sum + list.length, 0);
 
 /* ---------- Colores del portafolio (tokens HSL de index.css) ---------- */
 const css = fs.readFileSync(path.join(FRONT, "src/index.css"), "utf8");
@@ -253,6 +262,63 @@ ${robot}
 </svg>`;
 }
 
+/* ---------- Proyectos destacados (3 tarjetas desde en.json) ---------- */
+function wrapText(text, maxChars, maxLines) {
+  const words = String(text).split(/\s+/);
+  const lines = [];
+  let line = "";
+  for (const w of words) {
+    const next = line ? `${line} ${w}` : w;
+    if (next.length <= maxChars) {
+      line = next;
+    } else {
+      lines.push(line);
+      line = w;
+      if (lines.length === maxLines) break;
+    }
+  }
+  if (line && lines.length < maxLines) lines.push(line);
+  else if (lines.length === maxLines && words.join(" ").length > lines.join(" ").length) {
+    lines[maxLines - 1] = lines[maxLines - 1].slice(0, maxChars - 1).trimEnd() + "…";
+  }
+  return lines;
+}
+
+function projectsCard(c) {
+  const items = (en.projects?.items || []).slice(0, 3);
+  const gap = 21;
+  const cardW = 370;
+  const cardH = 152;
+  const top = 42;
+  const h = top + cardH + 8;
+
+  const cards = items
+    .map((p, i) => {
+      const x = PAD + i * (cardW + gap);
+      const desc = wrapText(p.description, 44, 2)
+        .map((l, j) => `<text x="${x + 20}" y="${top + 76 + j * 18}" class="mono" font-size="12" fill="${c.muted}">${esc(l)}</text>`)
+        .join("");
+      const stack = (p.tech || []).slice(0, 4).join(" · ");
+      return `<rect x="${x}" y="${top}" width="${cardW}" height="${cardH}" rx="4" fill="${c.bg}" stroke="${c.muted}" stroke-opacity="0.3"/>
+<rect x="${x}" y="${top}" width="${cardW}" height="2" fill="${c.accent}"/>
+<text x="${x + 20}" y="${top + 26}" class="mono" font-size="11.5"><tspan fill="${c.accent}" font-weight="700">REF-0${i + 1}</tspan><tspan fill="${c.muted}"> · ${esc(p.year)}</tspan></text>
+<text x="${x + 20}" y="${top + 52}" class="title" font-size="20" fill="${c.fg}">${esc(p.title)}</text>${desc}
+<text x="${x + 20}" y="${top + 132}" class="mono" font-size="11.5" fill="${c.fg}">${esc(stack)}</text>`;
+    })
+    .join("\n");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" role="img" aria-label="Selected projects">
+<style>${FONTS}
+.mono{font-family:JBM,ui-monospace,Menlo,Consolas,monospace}
+.title{font-family:Bric,system-ui,sans-serif;font-weight:700;font-stretch:80%;letter-spacing:-0.015em}
+</style>
+<rect width="${W}" height="${h}" fill="${c.bg}"/>
+<text x="${PAD}" y="24" class="mono" font-size="12"><tspan fill="${c.accent}" font-weight="700">SELECTED WORK</tspan><tspan fill="${c.muted}">  ·  REF-01 — REF-0${items.length}</tspan></text>
+<text x="${W - PAD}" y="24" class="mono" font-size="12" fill="${c.muted}" text-anchor="end">jussmoreira-i58n.vercel.app/#projects ↗</text>
+${cards}
+</svg>`;
+}
+
 /* ---------- Botones ---------- */
 const BUTTONS = [
   { key: "portfolio", label: "Portfolio ↗", alt: "Portfolio", href: `${site.url}/`, primary: true },
@@ -281,12 +347,15 @@ function readme(asset) {
     });
     return `https://streak-stats.demolab.com/?${q}`;
   };
-  // Filas parejas (máximo 13 íconos por fila) para que ninguna quede casi vacía
-  const rows = Math.ceil(icons.length / 13);
-  const perLine = Math.ceil(icons.length / rows);
   /* Las comas van como %2C: dentro de srcset una coma separa candidatos, y
      GitHub cortaría la URL en "i=java" (en modo oscuro solo salía Java). */
-  const skills = (theme) => `https://skillicons.dev/icons?i=${icons.join("%2C")}&theme=${theme}&perline=${perLine}`;
+  const skillCell = (label, list) => {
+    const url = (theme) => `https://skillicons.dev/icons?i=${list.join("%2C")}&theme=${theme}&perline=5`;
+    return `<td align="center" valign="top"><strong>${esc(label)}</strong><br><br><picture><source media="(prefers-color-scheme: dark)" srcset="${url("dark")}"><img src="${url("light")}" alt="${esc(label)}"></picture></td>`;
+  };
+  const skillRows = Array.from({ length: Math.ceil(GROUPS.length / 2) }, (_, i) =>
+    `  <tr>\n    ${GROUPS.slice(i * 2, i * 2 + 2).map(([l, list]) => skillCell(l, list)).join("\n    ")}\n  </tr>`,
+  ).join("\n");
   const accent = hex(palette(THEMES.light).accent);
 
   return `<!-- Generado por assets/readme/build.js a partir del portafolio. No editar a mano: cd frontend && yarn readme -->
@@ -298,8 +367,12 @@ function readme(asset) {
 ${BUTTONS.map((b) => `  <a href="${b.href}">${picture(`pill-${b.key}`, b.alt)}</a>`).join("\n")}
 </p>
 
+<table align="center">
+${skillRows}
+</table>
+
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="${skills("dark")}"><img src="${skills("light")}" alt="Technologies across my projects"></picture>
+  <a href="${site.url}/#projects">${picture("projects", "Selected projects from my portfolio", ' width="100%"')}</a>
 </p>
 
 <p align="center">
@@ -316,6 +389,7 @@ ${BUTTONS.map((b) => `  <a href="${b.href}">${picture(`pill-${b.key}`, b.alt)}</
 for (const [mode, t] of Object.entries(THEMES)) {
   const c = palette(t);
   fs.writeFileSync(path.join(OUT, `hero-${mode}.svg`), hero(c));
+  fs.writeFileSync(path.join(OUT, `projects-${mode}.svg`), projectsCard(c));
   for (const button of BUTTONS) fs.writeFileSync(path.join(OUT, `pill-${button.key}-${mode}.svg`), pill(button, c));
 }
 fs.writeFileSync(path.join(ROOT, "README.md"), readme((name, mode) => `${REPO_RAW}/${name}-${mode}.svg`));
@@ -326,4 +400,4 @@ if (previewAt !== -1) {
   const [file, base] = process.argv.slice(previewAt + 1);
   fs.writeFileSync(file, readme((name, mode) => `${base}/${name}-${mode}.svg`));
 }
-console.log(`README.md + hero + ${BUTTONS.length} botones × 2 temas · ${icons.length} íconos`);
+console.log(`README.md + hero + ${BUTTONS.length} botones × 2 temas · ${iconCount} íconos`);

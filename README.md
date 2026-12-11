@@ -11,8 +11,19 @@
   <a href="https://www.linkedin.com/in/justin-moreira-matarrita"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jussmoreira/jussmoreira/main/assets/readme/pill-linkedin-dark.svg"><img src="https://raw.githubusercontent.com/jussmoreira/jussmoreira/main/assets/readme/pill-linkedin-light.svg" alt="LinkedIn"></picture></a>
 </p>
 
+<table align="center">
+  <tr>
+    <td align="center" valign="top"><strong>Languages</strong><br><br><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=java%2Cphp%2Ccs%2Cpython%2Ccpp%2Cc%2Cjs%2Cts%2Ckotlin&theme=dark&perline=5"><img src="https://skillicons.dev/icons?i=java%2Cphp%2Ccs%2Cpython%2Ccpp%2Cc%2Cjs%2Cts%2Ckotlin&theme=light&perline=5" alt="Languages"></picture></td>
+    <td align="center" valign="top"><strong>Frameworks &amp; UI</strong><br><br><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=spring%2Claravel%2Cdotnet%2Cfastapi%2Creact%2Chtml%2Ccss%2Candroidstudio&theme=dark&perline=5"><img src="https://skillicons.dev/icons?i=spring%2Claravel%2Cdotnet%2Cfastapi%2Creact%2Chtml%2Ccss%2Candroidstudio&theme=light&perline=5" alt="Frameworks &amp; UI"></picture></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><strong>Data &amp; Messaging</strong><br><br><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=postgres%2Cmysql%2Credis%2Ckafka&theme=dark&perline=5"><img src="https://skillicons.dev/icons?i=postgres%2Cmysql%2Credis%2Ckafka&theme=light&perline=5" alt="Data &amp; Messaging"></picture></td>
+    <td align="center" valign="top"><strong>DevOps &amp; Lab</strong><br><br><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=docker%2Cgit%2Cgithub%2Cgithubactions%2Carduino&theme=dark&perline=5"><img src="https://skillicons.dev/icons?i=docker%2Cgit%2Cgithub%2Cgithubactions%2Carduino&theme=light&perline=5" alt="DevOps &amp; Lab"></picture></td>
+  </tr>
+</table>
+
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=java%2Cphp%2Ccs%2Cpython%2Ccpp%2Cjs%2Cc%2Ckotlin%2Cspring%2Claravel%2Cdotnet%2Creact%2Chtml%2Ccss%2Cmysql%2Cpostgres%2Cgit%2Cgithub%2Cdocker%2Carduino%2Cfastapi%2Credis%2Ckafka%2Cts%2Cgithubactions%2Candroidstudio&theme=dark&perline=13"><img src="https://skillicons.dev/icons?i=java%2Cphp%2Ccs%2Cpython%2Ccpp%2Cjs%2Cc%2Ckotlin%2Cspring%2Claravel%2Cdotnet%2Creact%2Chtml%2Ccss%2Cmysql%2Cpostgres%2Cgit%2Cgithub%2Cdocker%2Carduino%2Cfastapi%2Credis%2Ckafka%2Cts%2Cgithubactions%2Candroidstudio&theme=light&perline=13" alt="Technologies across my projects"></picture>
+  <a href="https://jussmoreira-i58n.vercel.app/#projects"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jussmoreira/jussmoreira/main/assets/readme/projects-dark.svg"><img src="https://raw.githubusercontent.com/jussmoreira/jussmoreira/main/assets/readme/projects-light.svg" alt="Selected projects from my portfolio" width="100%"></picture></a>
 </p>
 
 <p align="center">

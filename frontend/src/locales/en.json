@@ -92,14 +92,17 @@
       "terminal": {
         "label": "Portfolio terminal",
         "placeholder": "type help",
-        "help": "commands: about, projects, experience, skills, education, contact, cv, github, linkedin, orcid, credly, email, theme, clear · Tab completes, ↑ repeats",
+        "help": "commands: whoami, stack <tech>, about, projects, experience, skills, education, contact, cv, github, linkedin, orcid, credly, email, theme, clear · Tab completes, ↑ repeats",
         "notFound": "command not found: {{cmd}}. Try help.",
+        "noMatches": "no projects found for {{tech}}",
         "opening": "opening {{section}}...",
         "theme": "theme switched",
         "downloading": "downloading cv...",
         "copied": "email copied",
         "copyFail": "couldn't copy it; it's in the contact section",
         "names": [
+          "whoami",
+          "stack",
           "about",
           "projects",
           "experience",
@@ -548,7 +551,13 @@
     "details": "View details",
     "partsLabel": "Project parts",
     "prevImage": "Previous image",
-    "nextImage": "Next image"
+    "nextImage": "Next image",
+    "filters": {
+      "all": "All",
+      "web": "Web",
+      "mobile": "Mobile",
+      "backend": "Backend"
+    }
   },
   "education": {
     "eyebrow": "Education",

@@ -72,4 +72,15 @@ describe("CodePanel · terminal", () => {
 
     expect(screen.getByText(/comando no encontrado: nada/)).toBeInTheDocument();
   });
+
+  it("whoami y stack <tech> responden con datos del portafolio", () => {
+    renderPanel();
+    const input = getInput();
+
+    submit(input, "whoami");
+    expect(screen.getByText(/Justin Moreira/)).toBeInTheDocument();
+
+    submit(input, "stack laravel");
+    expect(screen.getByText(/veterinaria/i)).toBeInTheDocument();
+  });
 });
