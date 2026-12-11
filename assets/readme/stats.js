@@ -175,7 +175,7 @@ function renderSvg(data, c) {
     { label: "Total Pull Requests", value: fmt(data.prs) },
     { label: "Total Issues", value: fmt(data.issues) },
     { label: "Repositories Owned", value: fmt(data.repos) },
-    { label: "Total Stars Earned", value: fmt(data.stars) },
+    { label: "Contributed to (repos)", value: fmt(data.contributedTo) },
   ];
 
   const rowsSvg = rows
