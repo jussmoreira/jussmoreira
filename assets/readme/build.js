@@ -287,7 +287,7 @@ function readme(asset) {
       username: GITHUB_USER, show_icons: "true", include_all_commits: "true", hide_border: "true", border_radius: "2",
       bg_color: hex(c.bg), title_color: hex(c.accent), text_color: hex(c.fg), icon_color: hex(c.accent), ring_color: hex(c.accent),
     });
-    return `https://github-readme-stats.vercel.app/api?${q}`;
+    return `https://github-readme-stats-fast.vercel.app/api?${q}`;
   };
   // Filas parejas (máximo 13 íconos por fila) para que ninguna quede casi vacía
   const rows = Math.ceil(icons.length / 13);
@@ -311,8 +311,8 @@ ${BUTTONS.map((b) => `  <a href="${b.href}">${picture(`pill-${b.key}`, b.alt)}</
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="${stats(THEMES.dark)}"><img src="${stats(THEMES.light)}" alt="GitHub stats" width="425"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="${streak(THEMES.dark)}"><img src="${streak(THEMES.light)}" alt="GitHub contribution streak" width="425"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="${stats(THEMES.dark)}"><img src="${stats(THEMES.light)}" alt="GitHub stats" width="400"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="${streak(THEMES.dark)}"><img src="${streak(THEMES.light)}" alt="GitHub contribution streak" width="400"></picture>
 </p>
 
 <p align="center">
