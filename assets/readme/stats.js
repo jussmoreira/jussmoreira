@@ -71,6 +71,7 @@ async function fetchStats() {
       user(login: $login) {
         name
         createdAt
+        followers { totalCount }
         repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
           totalCount
           nodes { stargazerCount }
@@ -90,6 +91,7 @@ async function fetchStats() {
   let commits = 0;
   let prs = 0;
   let issues = 0;
+  let reviews = 0;
   let contributions = 0;
 
   for (let year = startYear; year <= currentYear; year++) {
@@ -101,6 +103,7 @@ async function fetchStats() {
             restrictedContributionsCount
             totalPullRequestContributions
             totalIssueContributions
+            totalPullRequestReviewContributions
             contributionCalendar { totalContributions }
           }
         }
@@ -115,6 +118,7 @@ async function fetchStats() {
     commits += col.totalCommitContributions + col.restrictedContributionsCount;
     prs += col.totalPullRequestContributions;
     issues += col.totalIssueContributions;
+    reviews += col.totalPullRequestReviewContributions;
     contributions += col.contributionCalendar.totalContributions;
   }
 
@@ -126,10 +130,34 @@ async function fetchStats() {
     commits,
     prs,
     issues,
+    reviews,
+    followers: user.followers.totalCount,
     repos: user.repositories.totalCount,
     contributedTo: user.repositoriesContributedTo.totalCount,
     contributions,
   };
+}
+
+/* ---------- Cálculo de Rank (fórmula estándar de github-readme-stats) ---------- */
+function calculateRank({ commits, prs, issues, reviews, stars, followers }) {
+  const expCdf = (x) => 1 - 2 ** -x;
+  const logCdf = (x) => x / (1 + x);
+  const totalWeight = 2 + 3 + 1 + 1 + 4 + 1;
+  const score =
+    (2 * expCdf(commits / 1000) +
+      3 * expCdf(prs / 50) +
+      1 * expCdf(issues / 25) +
+      1 * expCdf(reviews / 2) +
+      4 * logCdf(stars / 50) +
+      1 * logCdf(followers / 10)) /
+    totalWeight;
+  const percentile = (1 - score) * 100;
+  const levels = [
+    [1, "S+"], [12.5, "S"], [25, "A+"], [37.5, "A"], [50, "A-"],
+    [62.5, "B+"], [75, "B"], [87.5, "B-"], [100, "C+"],
+  ];
+  const level = (levels.find(([max]) => percentile <= max) || [100, "C"])[1];
+  return { level, progress: Math.max(0.08, Math.min(1, 1 - percentile / 100)) };
 }
 
 /* ---------- Generación de SVG (495x195, igual proporción que Streak Stats) ---------- */
@@ -137,6 +165,11 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const fmt = (n) => Number(n).toLocaleString("en-US");
 
 function renderSvg(data, c) {
+  const rank = calculateRank(data);
+  const r = 36;
+  const circ = +(2 * Math.PI * r).toFixed(2);
+  const dashOffset = +(circ * (1 - rank.progress)).toFixed(2);
+
   const rows = [
     { label: "Total Commits (incl. private)", value: fmt(data.commits) },
     { label: "Total Pull Requests", value: fmt(data.prs) },
@@ -149,9 +182,9 @@ function renderSvg(data, c) {
     .map((row, i) => {
       const y = 76 + i * 25;
       return `
-  <circle cx="32" cy="${y - 4}" r="3" fill="${c.accent}"/>
-  <text x="46" y="${y}" class="label" fill="${c.muted}">${esc(row.label)}</text>
-  <text x="465" y="${y}" text-anchor="end" class="value" fill="${c.fg}">${esc(row.value)}</text>`;
+  <circle cx="30" cy="${y - 4}" r="3" fill="${c.accent}"/>
+  <text x="42" y="${y}" class="label" fill="${c.muted}">${esc(row.label)}</text>
+  <text x="352" y="${y}" text-anchor="end" class="value" fill="${c.fg}">${esc(row.value)}</text>`;
     })
     .join("");
 
@@ -159,13 +192,19 @@ function renderSvg(data, c) {
   <style>
     .title { font: 700 16px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .sub { font: 400 11px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .label { font: 400 12.5px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .value { font: 700 13px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .label { font: 400 12px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .value { font: 700 12.5px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .rank { font: 800 22px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   </style>
   <rect width="495" height="195" rx="2" fill="${c.bg}"/>
-  <text x="28" y="38" class="title" fill="${c.accent}">${esc(data.name)}'s GitHub Stats</text>
-  <text x="465" y="38" text-anchor="end" class="sub" fill="${c.muted}">public + private</text>
-  <line x1="28" y1="50" x2="467" y2="50" stroke="${c.muted}" stroke-opacity="0.25" stroke-width="1"/>${rowsSvg}
+  <text x="26" y="38" class="title" fill="${c.accent}">${esc(data.name)}'s GitHub Stats</text>
+  <text x="467" y="38" text-anchor="end" class="sub" fill="${c.muted}">public + private</text>
+  <line x1="26" y1="50" x2="467" y2="50" stroke="${c.muted}" stroke-opacity="0.25" stroke-width="1"/>${rowsSvg}
+  <g transform="translate(421, 120)">
+    <circle r="${r}" fill="none" stroke="${c.accent}" stroke-opacity="0.2" stroke-width="6"/>
+    <circle r="${r}" fill="none" stroke="${c.accent}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}" transform="rotate(-90)"/>
+    <text y="8" text-anchor="middle" class="rank" fill="${c.fg}">${esc(rank.level)}</text>
+  </g>
 </svg>`;
 }
 
