@@ -581,6 +581,11 @@
       "title": "Certifications",
       "items": [
         {
+          "name": "Python Essentials 1",
+          "issuer": "Cisco",
+          "year": "2026"
+        },
+        {
           "name": "Odoo 19 Full Stack Developer",
           "issuer": "Udemy",
           "year": "2026"
@@ -588,6 +593,11 @@
         {
           "name": "Scrum Fundamentals Certified",
           "issuer": "SCRUMstudy",
+          "year": "2026"
+        },
+        {
+          "name": "Data Analytics Essentials",
+          "issuer": "Cisco",
           "year": "2026"
         },
         {
